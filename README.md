@@ -54,7 +54,7 @@ I grouped the listings by property type and BHK category, then compared listing 
 
 ### 4. Is the furnishing field complete enough to support segment comparisons?
 
-The notebook includes a furnishing-standardisation step, but its recorded category output currently classifies all 20,294 rows as `Not Specified`. That means the present output does not support a meaningful furnished-versus-unfurnished comparison; this field needs another validation pass before drawing conclusions.
+The final furnishing-standardisation output contains 8,752 Semi-Furnished listings, 6,207 Unfurnished listings, 5,249 Furnished listings and 86 Not Specified listings (20,294 total). This supports descriptive furnishing-segment comparisons within the dataset, while the 86 unspecified records remain unclassified.
 
 ### 5. Is the dataset currently reliable enough for rent-per-square-foot comparisons?
 
@@ -74,7 +74,7 @@ The notebook documents the cleaning and validation work, including:
 - Deriving monthly rent and a strictly validated rent-per-square-foot field; the final validation currently reports zero eligible rent-per-square-foot records.
 - Creating quality flags and validation summaries rather than forcing every record into a clean category.
 
-A key decision was to preserve questionable records with flags where practical, instead of inventing values. The current strict rent-per-square-foot check returns zero eligible records, and the furnishing category output is entirely `Not Specified`; neither metric should be presented as a reliable segment insight until those fields are corrected and revalidated.
+A key decision was to preserve questionable records with flags where practical, instead of inventing values. The current strict rent-per-square-foot check returns zero eligible records, so that measure should not be presented as a validated finding. The final furnishing output contains populated Furnished, Unfurnished and Semi-Furnished categories, alongside 86 Not Specified records.
 
 ## Technical workflow
 
@@ -116,7 +116,18 @@ The overview page brings together headline rental indicators, locality-level com
 
 The second page focuses on differences across property segments, including furnishing, property type, BHK and other available characteristics. The decomposition tree is intended for exploratory drill-down, not causal explanation.
 
-**Dashboard screenshots:** to be added under `screenshots/` after the final captures are uploaded.
+**Dashboard screenshots** (included in this repository):
+
+| View | Screenshot |
+|---|---|
+| Page 1 – Mumbai Rental Market Overview | [View screenshot](screenshots/Dashboard%20Page%201%20Screenshot.jpg) |
+| Page 2 – Property Segments & Pricing Drivers | [View screenshot](screenshots/Dashboard%20Page%202%20Screenshot.jpg) |
+| Amazon Athena | [View screenshot](screenshots/Athena%20SS.jpg) |
+| Amazon S3 | [View screenshot](screenshots/S3%20bucket%20SS.jpg) |
+
+![Dashboard Page 1](screenshots/Dashboard%20Page%201%20Screenshot.jpg)
+
+![Dashboard Page 2](screenshots/Dashboard%20Page%202%20Screenshot.jpg)
 
 ## Repository structure
 
@@ -127,12 +138,21 @@ Mumbai_Real_Estate_Analytics/
 ├── requirements.txt
 ├── data/
 │   ├── raw/
+│   │   ├── .gitkeep
+│   │   └── Mumbai_property_details.csv
 │   └── cleaned/
+│       ├── .gitkeep
+│       └── Mumbai Real Estate Final.csv
 ├── notebooks/
 │   └── Mumbai_Real_Estate_Analysis.ipynb
 ├── dashboard/
+│   ├── README.md
 │   └── Real Estate Analytics Dashboard.pbix
 └── screenshots/
+    ├── Dashboard Page 1 Screenshot.jpg
+    ├── Dashboard Page 2 Screenshot.jpg
+    ├── Athena SS.jpg
+    └── S3 bucket SS.jpg
 ```
 
 ## Running the notebook
