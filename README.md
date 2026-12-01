@@ -44,21 +44,21 @@ The questions below describe the analysis built into the report. They explain th
 
 I used the cleaned locality fields to group listings and compare their counts. The locality distribution and map visuals in Power BI make it possible to see where the dataset has more or fewer listings; these counts describe the source listings, not the total housing supply in each area.
 
-### 2. How do median monthly rent and median rent per square foot vary between localities?
+### 2. How does the asking-rent distribution vary across the listings?
 
-I compared the two median measures across localities: monthly rent to understand the typical asking amount, and rent per square foot to put usable area and rent values on a comparable basis. The per-square-foot measure is restricted by the notebook's rent and area quality checks; records with ambiguous price or area formats are not treated as reliable inputs.
+I parsed the source price strings into numeric INR values and separated monthly rental values from entries such as call-for-price, missing prices and crore-denominated amounts. The notebook's validation output reports a median parsed monthly rent of ₹70,000; this is a listing-level snapshot, not a verified market-wide median.
 
 ### 3. How do property type and BHK configuration relate to rental pricing?
 
 I grouped the listings by property type and BHK category, then compared listing volume and rental-price measures across those groups. This uses the standardised property categories and parsed BHK and rent fields; it is a descriptive comparison, not proof that configuration alone determines rent.
 
-### 4. How does furnishing status vary across property types?
+### 4. Is the furnishing field complete enough to support segment comparisons?
 
-I standardised the furnishing information and compared its distribution within property types. Missing or unspecified furnishing values are kept distinguishable rather than being silently treated as furnished or unfurnished, so the comparison reflects the information actually present in the listings.
+The notebook includes a furnishing-standardisation step, but its recorded category output currently classifies all 20,294 rows as `Not Specified`. That means the present output does not support a meaningful furnished-versus-unfurnished comparison; this field needs another validation pass before drawing conclusions.
 
-### 5. Which property characteristics can be explored alongside rental pricing?
+### 5. Is the dataset currently reliable enough for rent-per-square-foot comparisons?
 
-I used the report's property-segment visuals and decomposition tree to explore rent-per-square-foot patterns across available fields such as locality, BHK, floor category and construction year. The rent-per-square-foot calculation has stricter area and rent quality checks; records with ambiguous area formats are flagged for review instead of being treated as reliable measurements.
+I added a stricter calculation that requires a positive monthly rent and a single-token area between 100 and 10,000 sq.ft. The final notebook validation reports **zero records passing this strict check**, because almost all area values contain multiple numeric tokens or need review. I therefore do not treat rent-per-square-foot comparisons as a validated project finding.
 
 ## Data preparation
 
@@ -71,10 +71,10 @@ The notebook documents the cleaning and validation work, including:
 - Extracting area values and flagging entries with multiple numeric tokens or invalid formats.
 - Parsing BHK, bathroom and balcony counts and retaining review statuses where needed.
 - Normalising floor information and creating floor categories.
-- Deriving monthly rent and rent-per-square-foot fields where the source values pass the relevant checks.
+- Deriving monthly rent and a strictly validated rent-per-square-foot field; the final validation currently reports zero eligible rent-per-square-foot records.
 - Creating quality flags and validation summaries rather than forcing every record into a clean category.
 
-A key decision was to preserve questionable records with flags where practical, instead of inventing values. In particular, rent per square foot should only be interpreted for records with a usable rental amount and a sufficiently reliable area value.
+A key decision was to preserve questionable records with flags where practical, instead of inventing values. The current strict rent-per-square-foot check returns zero eligible records, and the furnishing category output is entirely `Not Specified`; neither metric should be presented as a reliable segment insight until those fields are corrected and revalidated.
 
 ## Technical workflow
 
