@@ -29,7 +29,6 @@ The source data contained inconsistent price and area representations, repeated 
 
 The objective was to create a usable analytical dataset and a report that lets a user explore listing distribution, rental-price indicators and property characteristics by locality and segment.
 
-## CAR summary
 
 **Challenge** — Raw property listings were not consistently structured for reliable comparison. In particular, price and area values needed parsing and validation, while duplicate and incomplete records needed to be identified.
 
@@ -117,7 +116,7 @@ The overview page brings together headline rental indicators, locality-level com
 
 The second page focuses on differences across property segments, including furnishing, property type, BHK and other available characteristics. The decomposition tree is intended for exploratory drill-down, not causal explanation.
 
-**Dashboard screenshots:** screenshots will be added to `screenshots/` and linked here once the final captures are available.
+**Dashboard screenshots:** screenshots are added to `screenshots/`.
 
 ## Repository structure
 
@@ -131,13 +130,10 @@ Mumbai_Real_Estate_Analytics/
 │   └── cleaned/
 ├── notebooks/
 │   └── Mumbai_Real_Estate_Analysis.ipynb
-├── sql/
 ├── dashboard/
 │   └── Real Estate Analytics Dashboard.pbix
 └── screenshots/
 ```
-
-The `data/raw/` and `data/cleaned/` folders are placeholders for now. Dataset files will only be added if their source licence permits redistribution. Do not commit AWS credentials, secret keys, local configuration files or private account details.
 
 ## Running the notebook
 
