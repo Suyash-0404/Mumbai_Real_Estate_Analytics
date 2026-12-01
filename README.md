@@ -45,9 +45,9 @@ The questions below describe the analysis built into the report. They explain th
 
 I used the cleaned locality fields to group listings and compare their counts. The locality distribution and map visuals in Power BI make it possible to see where the dataset has more or fewer listings; these counts describe the source listings, not the total housing supply in each area.
 
-### 2. How do asking rents differ between localities?
+### 2. How do median monthly rent and median rent per square foot vary between localities?
 
-I compared median monthly rent across localities rather than relying only on averages, which can be pulled by unusually high or low listings. The rent measure is based on parsed rental values, and records with missing, ambiguous or unsuitable price formats are kept out of calculations where they cannot be interpreted safely.
+I compared the two median measures across localities: monthly rent to understand the typical asking amount, and rent per square foot to put usable area and rent values on a comparable basis. The per-square-foot measure is restricted by the notebook's rent and area quality checks; records with ambiguous price or area formats are not treated as reliable inputs.
 
 ### 3. How do property type and BHK configuration relate to rental pricing?
 
