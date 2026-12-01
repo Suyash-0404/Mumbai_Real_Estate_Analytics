@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local data files (add only when redistribution is permitted)
+data/raw/*
+data/cleaned/*
+!data/raw/.gitkeep
+!data/cleaned/.gitkeep
+
+# Local environment and credentials
+.env
+*.pem
+*.key
+.aws/
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
