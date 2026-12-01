@@ -116,7 +116,7 @@ The overview page brings together headline rental indicators, locality-level com
 
 The second page focuses on differences across property segments, including furnishing, property type, BHK and other available characteristics. The decomposition tree is intended for exploratory drill-down, not causal explanation.
 
-**Dashboard screenshots:** screenshots are added to `screenshots/`.
+**Dashboard screenshots:** to be added under `screenshots/` after the final captures are uploaded.
 
 ## Repository structure
 
